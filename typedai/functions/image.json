@@ -1,0 +1,42 @@
+{
+  "ImageGen_generateImage": {
+    "class": "ImageGen",
+    "name": "ImageGen_generateImage",
+    "description": "Generates an image with the given description",
+    "parameters": [
+      {
+        "index": 0,
+        "name": "description",
+        "type": "string",
+        "description": "A detailed description of the image"
+      },
+      {
+        "index": 1,
+        "name": "size",
+        "type": "ImageSize",
+        "description": "The generated image size. Defaults to 256x256",
+        "optional": true
+      }
+    ],
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "description": {
+          "type": "string",
+          "description": "A detailed description of the image"
+        },
+        "size": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "The generated image size. Defaults to 256x256"
+        }
+      },
+      "required": [
+        "description"
+      ],
+      "additionalProperties": false
+    },
+    "returnType": "string",
+    "returns": "The location of the image file"
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "Agent_completed": {
+    "class": "Agent",
+    "name": "Agent_completed",
+    "description": "Notifies that the user request has completed and there is no more work to be done, or that no more useful progress can be made with the functions.",
+    "parameters": [
+      {
+        "index": 0,
+        "name": "note",
+        "type": "string",
+        "description": "A detailed description that answers/completes the user request using Markdown formatting."
+      }
+    ],
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "note": {
+          "type": "string",
+          "description": "A detailed description that answers/completes the user request using Markdown formatting."
+        }
+      },
+      "required": [
+        "note"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "Agent_memory": {
+    "class": "Agent",
+    "name": "Agent_memory",
+    "description": "Interacts with the memory entries",
+    "parameters": [
+      {
+        "index": 0,
+        "name": "operation",
+        "type": "\"SAVE\" | \"DELETE\" | \"GET\"",
+        "description": "'SAVE', 'DELETE', or 'GET'"
+      },
+      {
+        "index": 1,
+        "name": "key",
+        "type": "string",
+        "description": "The memory key to save, delete, or get"
+      },
+      {
+        "index": 2,
+        "name": "content",
+        "type": "string",
+        "description": "The content to save to the memory (when operation is 'SAVE')",
+        "optional": true
+      },
+      {
+        "index": 3,
+        "name": "description",
+        "type": "string",
+        "description": "A description identifiying the source of the content (when operation is 'SAVE')",
+        "optional": true
+      }
+    ],
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "SAVE",
+            "DELETE",
+            "GET"
+          ],
+          "description": "'SAVE', 'DELETE', or 'GET'"
+        },
+        "key": {
+          "type": "string",
+          "description": "The memory key to save, delete, or get"
+        },
+        "content": {
+          "type": "string",
+          "description": "The content to save to the memory (when operation is 'SAVE')"
+        },
+        "description": {
+          "type": "string",
+          "description": "A description identifiying the source of the content (when operation is 'SAVE')"
+        }
+      },
+      "required": [
+        "operation",
+        "key"
+      ],
+      "additionalProperties": false
+    },
+    "returnType": "string",
+    "returns": "Void, or string when operation is 'GET'"
+  },
+  "Agent_countTextTokens": {
+    "class": "Agent",
+    "name": "Agent_countTextTokens",
+    "description": "Counts the number of tokens in the provided text",
+    "parameters": [
+      {
+        "index": 0,
+        "name": "text",
+        "type": "string",
+        "description": "The text to count tokens for"
+      }
+    ],
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "description": "The text to count tokens for"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "returnType": "number",
+    "returns": "The number of tokens in the text"
+  }
+}

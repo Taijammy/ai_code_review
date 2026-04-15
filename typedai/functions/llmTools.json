@@ -1,0 +1,80 @@
+{
+  "LlmTools_processText": {
+    "class": "LlmTools",
+    "name": "LlmTools_processText",
+    "description": "Uses a large language model to transform the input content by applying the provided natural language instruction",
+    "parameters": [
+      {
+        "index": 0,
+        "name": "text",
+        "type": "string",
+        "description": "The input text"
+      },
+      {
+        "index": 1,
+        "name": "descriptionOfChanges",
+        "type": "string",
+        "description": "A description of the changes/processing to apply to the text"
+      }
+    ],
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "description": "The input text"
+        },
+        "descriptionOfChanges": {
+          "type": "string",
+          "description": "A description of the changes/processing to apply to the text"
+        }
+      },
+      "required": [
+        "text",
+        "descriptionOfChanges"
+      ],
+      "additionalProperties": false
+    },
+    "returnType": "string",
+    "returns": "The processed text"
+  },
+  "LlmTools_analyseFile": {
+    "class": "LlmTools",
+    "name": "LlmTools_analyseFile",
+    "description": "Uses a large language model to analyse an image/document",
+    "parameters": [
+      {
+        "index": 0,
+        "name": "filePath",
+        "type": "string",
+        "description": "The path to the image/document"
+      },
+      {
+        "index": 1,
+        "name": "query",
+        "type": "string",
+        "description": "The query ask about the image/document"
+      }
+    ],
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "filePath": {
+          "type": "string",
+          "description": "The path to the image/document"
+        },
+        "query": {
+          "type": "string",
+          "description": "The query ask about the image/document"
+        }
+      },
+      "required": [
+        "filePath",
+        "query"
+      ],
+      "additionalProperties": false
+    },
+    "returnType": "string",
+    "returns": "The analysis of the image/document"
+  }
+}
